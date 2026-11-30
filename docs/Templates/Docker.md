@@ -34,6 +34,7 @@ Each template can be installed directly from the MOS Hub with a single click.
 | 🌩️ **Cloudflared** | Cloudflare Tunnel — expose services without open ports | [📖 Guide](Docker/Cloudflared.html) |
 | 🛡️ **CrowdSec** | Open-source intrusion detection system | [📖 Guide](Docker/CrowdSec.html) |
 | 🪵 **Dozzle** | Real-time Docker log viewer | [📖 Guide](Docker/Dozzle.html) |
+| 🗄️ **Duplistatus** | Dashboard & alerts for Duplicati backups | [📖 Guide](Docker/Duplistatus.html) |
 | 💬 **Element Web** | Matrix web client for self-hosted chat | [📖 Guide](Docker/Element-Web.html) |
 | 🎮 **Free Games Claimer** | Auto-claim free games on Epic, Prime & GOG | [📖 Guide](Docker/Free-Games-Claimer.html) |
 | 🔐 **Gluetun** | VPN client in a container with kill switch | [📖 Guide](Docker/Gluetun.html) |
