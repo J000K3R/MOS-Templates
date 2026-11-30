@@ -1,0 +1,47 @@
+{
+  "name": "Duplistatus",
+  "repo": "wsjbr/duplistatus:latest",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "web_ui_url": "http://[IP]:[PORT:9666]",
+  "readme_url": "https://j000k3r.github.io/MOS-Templates/docs/Templates/Docker/Duplistatus.html",
+  "icon": "https://raw.githubusercontent.com/J000K3R/MOS-Templates/main/icons/duplistatus.png",
+  "category": [ "Monitoring" ],
+  "project": "https://github.com/wsj-br/duplistatus",
+  "support": "https://github.com/wsj-br/duplistatus/issues",
+  "description": "Dashboard for Duplicati backups. Every Duplicati instance sends its backup reports to duplistatus, which shows the status of all machines and jobs at a glance, detects overdue backups and sends notifications via ntfy or email, including an optional daily summary.",
+  "donate": null,
+  "paths": [
+    {
+      "name": "Data",
+      "mode": "rw",
+      "host": "/mnt/cache/appdata/duplistatus",
+      "container": "/app/data",
+      "description": "SQLite database with all backup reports, users and settings. Back this up."
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI",
+      "protocol": "tcp",
+      "host": "9666",
+      "container": "9666",
+      "description": "Web interface and API. Duplicati sends its reports to http://[IP]:9666/api/upload"
+    }
+  ],
+  "variables": [
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Europe/Vienna",
+      "mask": false,
+      "description": "Timezone for the container (used for overdue checks and daily summary)."
+    }
+  ],
+  "devices": [],
+  "gpus": []
+}
