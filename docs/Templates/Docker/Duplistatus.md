@@ -45,7 +45,7 @@ It also detects **overdue backups** (a job that did not run at all) and can noti
 
 | Host Path | Container Path | Mode | Description |
 |---|---|---|---|
-| `/mnt/cache/appdata/duplistatus` | `/app/data` | RW | SQLite database, users & settings |
+| `/mnt/cache/appdata/duplistatus` | `/app/data` | RW | SQLite database, users & settings. Host folder must be chowned to 500:500 to match the `--user 500:500` override. |
 
 ---
 
@@ -59,8 +59,12 @@ It also detects **overdue backups** (a job that did not run at all) and can noti
 
 ## 🚀 Quick Start
 
-1. Open the **MOS Hub** and search for **Duplistatus**
-2. Click **Install**
+1. Create the data folder and fix permissions:
+   ```bash
+   mkdir -p /mnt/cache/appdata/duplistatus
+   chown -R 500:500 /mnt/cache/appdata/duplistatus
+   ```
+2. Open the **MOS Hub**, search for **Duplistatus** and click **Install**
 3. Open `http://your-server-ip:9666`
 4. Log in with the default account **admin** / **Duplistatus09** – you must change the password on first login
 5. Configure Duplicati (see below) and run a backup – the job appears automatically
