@@ -43,6 +43,7 @@ One container, a few megabytes of RAM, and no agent to install on the machines i
 | Host Path | Container Path | Mode | Description |
 |---|---|---|---|
 | `/mnt/cache/appdata/probeglass` | `/data` | RW | SQLite database, its write-ahead log, and `probeglass.yaml` |
+| `/proc/1/net` | `/host/net` | RO | The host's routing and neighbour tables. On a bridge network they let the network scan show MAC addresses and makers. Safe to remove |
 
 ---
 
@@ -76,7 +77,7 @@ default applies, so the container runs on defaults with nothing set at all.
 2. Click **Install**
 3. Access ProbeGlass at `http://YOUR_SERVER_IP:8080` and choose the dashboard password
 
-Thirteen example sensors are created on a fresh database, at three example places, so there is something on the screen and on the map to look at — one place with everything answering, one that is a homelab's own addresses and paused, and one with an outage on it, so the map shows a pin in each of its three colours. They can be removed again in one click under **Settings → Monitoring → Example data**.
+A fresh database starts empty. **Add sensor** offers a template, a single sensor or a network scan that finds what is on your network and says what each device is.
 
 ---
 
@@ -119,6 +120,8 @@ Pin an exact version instead if you would rather it never moved under you. `0.2.
 **Which build am I running?** **Settings → Help and maintenance → About** has a **Channel** row at the top: `release` for a published version, `dev` for a build of the branch under development, `local` for one built from a working tree. Docker does not tell a container which tag it was pulled by, so two containers on one machine — one on `latest` and one on `dev` — are identical from the inside, down to the commit whenever both follow the same push. That row is what tells them apart.
 
 **Trying what is not released yet.** `ghcr.io/j000k3r/probeglass:dev` is rebuilt on every push to the project's `main`, so it carries whatever landed since the last release. Put that tag in the template's image field for a container that follows the work in progress, and change it back to `latest` when you want to stop. It is not a release and not supported, but it is a real build of the real tree, and `probeglass version` inside it says which one — `0.2.3-4-g9c1f0ab`, meaning four commits past 0.2.3. The same builds are published under `sha-<commit>`, which is the tag to quote if one of them turns out to be the one that broke something.
+
+**The container is hardened.** The template drops every Linux capability and adds back only the five it needs (`CHOWN`, `DAC_READ_SEARCH`, `SETUID` and `SETGID` for the few milliseconds of the start, `NET_RAW` for ping), sets `no-new-privileges`, runs the image read-only with a small non-executable `/tmp`, and caps it at 256 processes and 512 MB of memory. If you add your own **Extra Parameters**, keep these. Listening on a port below 1024 inside the container also needs `--cap-add=NET_BIND_SERVICE`; a port mapping like `80:8080` does not.
 
 **Ping sensors need `NET_RAW`.** It is already in the template. Without it ProbeGlass falls back to an unprivileged UDP ping and says so in the sensor result; every other sensor type keeps working either way.
 
