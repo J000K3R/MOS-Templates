@@ -14,7 +14,7 @@ nav_order: 51
 
 One container, a few megabytes of RAM, and no agent to install on the machines it watches.
 
-> 🤖 **How it is made:** ProbeGlass is a vibe-coded hobby project: written in dialogue with an AI coding agent, MIT licensed, no warranty. [Who makes this, and how](https://j000k3r.github.io/probeglass-docs/about).
+> 🤖 **How it is made:** ProbeGlass is a vibe-coded hobby project: written in dialogue with an AI coding agent, MIT licensed, no warranty. [Who makes this, and how](https://docs.probeglass.dev/about).
 
 🏷️ **Category:** Monitoring
 
@@ -28,7 +28,7 @@ One container, a few megabytes of RAM, and no agent to install on the machines i
 |---|---|
 | 📦 **Project** | [github.com/j000k3r/probeglass](https://github.com/j000k3r/probeglass) |
 | 🐛 **Support** | [GitHub Issues](https://github.com/j000k3r/probeglass/issues) |
-| 📖 **Docs** | [j000k3r.github.io/probeglass-docs](https://j000k3r.github.io/probeglass-docs/) |
+| 📖 **Docs** | [docs.probeglass.dev](https://docs.probeglass.dev/) |
 
 ---
 
@@ -107,7 +107,7 @@ MOS rewrites the `/mnt/cache` prefix to your own appdata pool, so if you are wor
 chown -R 500:500 /mnt/cache/appdata/probeglass
 ```
 
-**What the root moment means.** It lasts a few milliseconds, before any file is opened and before the port is bound, and it is permanent once it is over: a privileged `setuid` cannot be undone, and Go applies it to every thread. A container running from this template never touches the appdata folder by hand again after that first start. The full account is in [SECURITY.md](https://github.com/j000k3r/probeglass/blob/main/SECURITY.md) and in the [security concept](https://j000k3r.github.io/probeglass-docs/concepts/security#privileges).
+**What the root moment means.** It lasts a few milliseconds, before any file is opened and before the port is bound, and it is permanent once it is over: a privileged `setuid` cannot be undone, and Go applies it to every thread. A container running from this template never touches the appdata folder by hand again after that first start. The full account is in [SECURITY.md](https://github.com/j000k3r/probeglass/blob/main/SECURITY.md) and in the [security concept](https://docs.probeglass.dev/concepts/security#privileges).
 
 `doctor` is worth knowing when something is off, and it has to be run as the daemon's user to be meaningful — `docker exec` starts a new process as root:
 
@@ -146,4 +146,4 @@ docker exec probeglass /usr/local/bin/probeglass healthcheck
 
 > 💡 **Tip:** History is kept for 7 days at full resolution and 90 days hourly by default — long enough to answer "how often has this flapped this quarter". Both can be changed later in the web interface.
 
-> 📚 **For more information:** Visit the [ProbeGlass documentation](https://j000k3r.github.io/probeglass-docs/) for the sensor reference, the alert channels, the HTTP API and the configuration file.
+> 📚 **For more information:** Visit the [ProbeGlass documentation](https://docs.probeglass.dev/) for the sensor reference, the alert channels, the HTTP API and the configuration file.
