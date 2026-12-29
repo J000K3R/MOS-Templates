@@ -14,6 +14,8 @@ nav_order: 51
 
 One container, a few megabytes of RAM, and no agent to install on the machines it watches.
 
+> 🤖 **How it is made:** ProbeGlass is a vibe-coded hobby project: written in dialogue with an AI coding agent, MIT licensed, no warranty. [Who makes this, and how](https://j000k3r.github.io/probeglass-docs/about).
+
 🏷️ **Category:** Monitoring
 
 🐳 **Image:** `ghcr.io/j000k3r/probeglass:latest`
